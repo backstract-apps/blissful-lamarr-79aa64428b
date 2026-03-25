@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: blissful-lamarr-79aa64428b-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: blissful-lamarr-79aa64428b
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

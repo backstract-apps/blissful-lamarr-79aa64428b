@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: blissful-lamarr-79aa64428b-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-1-backstractelb-b38f89-coll-3898bd11b3e046928b97ddfc37f96358/ # e.g. /infallible-naveen-... blissful-lamarr-79aa64428b/
+  scaleTargetRef:
+    name: blissful-lamarr-79aa64428b-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: blissful-lamarr-79aa64428b-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 120 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
